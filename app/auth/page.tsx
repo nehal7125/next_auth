@@ -1,15 +1,14 @@
 "use client";
 
 import { useState } from 'react';
-import { Tabs, Form, Input, Button, Typography, Flex, message } from 'antd';
+import { Tabs, Form, Input, Button, Typography, Flex, message, Carousel } from 'antd';
 import { MailOutlined, LockOutlined, UserOutlined, LoginOutlined } from '@ant-design/icons';
 import { motion } from 'framer-motion';
-import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function AuthPage() {
 	const [loading, setLoading] = useState(false);
 	const [api, contextHolder] = message.useMessage();
-	const router = useRouter();
 
 	async function onLogin(values: any) {
 		setLoading(true);
@@ -51,6 +50,12 @@ export default function AuthPage() {
 		}
 	}
 
+	const slides = [
+		{ src: '/globe.svg', caption: 'Reach a global audience' },
+		{ src: '/window.svg', caption: 'A clean writing experience' },
+		{ src: '/file.svg', caption: 'Organize your stories' },
+	];
+
 	return (
 		<div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
 			{contextHolder}
@@ -58,7 +63,7 @@ export default function AuthPage() {
 				initial={{ opacity: 0, y: 20 }}
 				animate={{ opacity: 1, y: 0 }}
 				transition={{ duration: 0.6, ease: 'easeOut' }}
-				className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6"
+				className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-6"
 			>
 				<motion.div
 					initial={{ opacity: 0, x: -20 }}
@@ -120,19 +125,26 @@ export default function AuthPage() {
 					initial={{ opacity: 0, x: 20 }}
 					animate={{ opacity: 1, x: 0 }}
 					transition={{ delay: 0.2, duration: 0.6 }}
-					className="rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-8 text-white flex flex-col justify-between"
+					className="rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-0 text-white overflow-hidden"
 				>
-					<div>
+					<div className="p-8">
 						<Typography.Title level={3} style={{ color: 'white' }}>Blog Better</Typography.Title>
 						<Typography.Paragraph style={{ color: 'rgba(255,255,255,0.75)' }}>
 							A clean, fast platform for your ideas. Write, share, and grow your audience.
 						</Typography.Paragraph>
 					</div>
-					<Flex gap={8} wrap>
-						<div className="h-2 w-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full animate-pulse" />
-						<div className="h-2 w-2/3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse" />
-						<div className="h-2 w-1/3 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full animate-pulse" />
-					</Flex>
+					<Carousel autoplay autoplaySpeed={3000} dots className="px-8 pb-8">
+						{slides.map((s) => (
+							<div key={s.src}>
+								<div className="h-48 md:h-64 w-full relative rounded-xl overflow-hidden border border-white/10">
+									<Image src={s.src} alt={s.caption} fill className="object-contain p-6" />
+								</div>
+								<Typography.Paragraph style={{ marginTop: 12, color: 'rgba(255,255,255,0.85)' }}>
+									{s.caption}
+								</Typography.Paragraph>
+							</div>
+						))}
+					</Carousel>
 				</motion.div>
 			</motion.div>
 		</div>
